@@ -13,15 +13,6 @@
 * Métodos soportados: GET, POST, PUT, DELETE
 * API de sockets de Berkeley
 
-
-
-## 4. Implementación
-
-### 4.1 Estructura del Código
-
-* Organización en módulos (`coap_parser.c`, `coap_router.c`, `server_thread_per_request.c`, etc.)
-* Descripción de funciones principales
-
 ### 4.2 Compilación y Ejecución
 
 * Uso de `make` con Makefile
