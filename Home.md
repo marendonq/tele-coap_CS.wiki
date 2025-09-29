@@ -6,6 +6,8 @@
 * Contexto: Smart Manufacturing e IoT
 * Motivación del uso de CoAP
 
+El objetivo de este apartado es explicar como se realizo el proyecto, para abordar el desarrollo de este proyecto realizamos un [backlog](https://marendonq.atlassian.net/jira/software/projects/SCRUM/boards/1atlOrigin=eyJpIjoiZGQ5MDI1YThlOWQ3NDYxMmFjMmIwZWM1YjY3NWUwNGUiLCJwIjoiaiJ9) y usamos agilismo para llevar acabo este proyecto. Las tecnologias del proyecto y grandes aspectos técnicos fueron escogidos en concordancia con las habilidades técnicas del equipo y dimos espacios para adaptarse con las mismas; la interface UDP, el funcionamiento de los strcu 
+
 ## 2. Antecedentes
 
 * Descripción del protocolo CoAP (RFC 7252)
