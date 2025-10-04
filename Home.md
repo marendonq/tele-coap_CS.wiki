@@ -15,7 +15,7 @@ El objetivo de este apartado es explicar como se realizo el proyecto, para abord
 * Métodos soportados: GET, POST, PUT, DELETE
 * API de sockets de Berkeley
 
-El protocolo CoAP es un protocolo que para ser ligero deja muchas decisiones de implementacion en manos del desarrollador, nuestro desarrollo denota la sencillez de protocolo y como este con un simple codigo ya comenzar a funcionar en ciertos casos, es importante para que la robustez y compatibilidad del protocolo cumplir con los "must" o obligaciones del protocolo pero, debido a la complejidad de la implementación optima de estas obligaciones y el tiempo del proyecto nuestro, la implmentación de nuestro protocolo tiene un enfoque a cumplir las necesidades de la arquitectura general del proyecto y escalar en las partes donde debe por ejemplo (El manejo de hilos para cada mensaje en contraste con la falta de dinamismo para los tamaños de los buffer y las opciones).
+El protocolo CoAP es un protocolo que para ser ligero deja muchas decisiones de implementacion en manos del desarrollador, nuestro desarrollo denota la sencillez del protocolo y como este con un simple codigo ya puede comenzar a funcionar en ciertos casos, es importante para que la robustez y compatibilidad del protocolo cumplir con los "must" o obligaciones del protocolo pero, debido a la complejidad de la implementación de estas obligaciones y el tiempo del proyecto, la implmentación de nuestro protocolo tiene un enfoque a cumplir las necesidades de la arquitectura general del proyecto y escalar en las partes donde debe, por ejemplo (El manejo de hilos para cada mensaje en contraste con la falta de dinamismo para los tamaños de los buffer y las opciones).
 
 
 ## 3.Compilación y Ejecución
