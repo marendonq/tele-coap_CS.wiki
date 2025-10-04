@@ -1,10 +1,16 @@
-## 3. Diseño del Sistema
+## Diseño del Sistema
 
-### 3.1 Arquitectura General
+### 1 Arquitectura General
 
-* Flujo de comunicación
+## Flujo de comunicación
+![Diagrma de flujo de los mensajes](https://github.com/user-attachments/assets/298f8f17-6efb-4fb8-996d-2973ca8c0963)
+
+Nuestra implementacion se enfoca en la utilidad del protocolo para el servidor, primero se deberia registrar una funcion que se encargue de manejar el contenido y exponer el recurso ofrecido por el servidor a determinado URI con determinado metodo, no tiene sentido inciar el servidor sin tener el recurso todavia pero se puede. Una vez realizado esto se inicia el servidor CoAP, con el comando `coap_server_start` y ahora si se esta escuchando, para el monitoreo del servidor existe una entidad en nuestro protocolo conocida como el *Logger* que se encarga de escribir en un archivo `.log` todos los eventos importantes que suceden con el protocolo como mensajes recibidos errores y respuesta enviadas.
 
 * Diagrama de interaccion entre entidades importantes del protocolo (ESP32 → Servidor CoAP en EC2 → Cliente de consulta)
+<img width="701" height="621" alt="diagramaComponentesCoAp" src="https://github.com/user-attachments/assets/fffa8f55-ea06-4d42-86e0-15ac1ef0b223" />
+
+
 
 ### 3.2 Servidor CoAP
 
