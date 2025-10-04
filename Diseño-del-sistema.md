@@ -13,23 +13,26 @@ Cuando llega un mensaje UDP, el servidor crea un hilo independiente con el fin d
 Si el mensaje se parsea correctamente, se revisan sus opciones. Actualmente, solo se soportan COAP_OPTION_URI_PATH (11) y COAP_OPTION_CONTENT_FORMAT (12), lo que permite encaminar la solicitud hacia su handler correspondiente. El handler es la función que interactúa con la capa de persistencia. Una vez finalizada esta interacción, el hilo procede a responder al cliente, siempre que la solicitud original sea de tipo CON.
 
 ### Diagrama de interaccion entre entidades importantes del protocolo 
+
+En la comunicación participan el servidor montado en una instancia de Amazon Web Services, el cliente ejecutándose en una máquina local y los múltiples ESP32 que alimentan de datos al servidor. Para mantener la comunicación entre estas máquinas utilizamos el protocolo de nivel de aplicación CoAP. En el servidor se encuentra nuestra implementación del protocolo, que expone al desarrollador funcionalidades para interactuar con el mismo (API). La aplicación del cliente consume una implementación ya existente y, en el caso de los ESP32, no encontramos implementaciones útiles del protocolo, por lo que desarrollamos un código que construye los mensajes CoAP con la información y parámetros requeridos, simulando así una librería CoAP funcional.
+
 <img width="701" height="621" alt="diagramaComponentesCoAp" src="https://github.com/user-attachments/assets/fffa8f55-ea06-4d42-86e0-15ac1ef0b223" />
 
+La idea es que en el servidor se registre una URI que responda bajo el método POST, de manera que los ESP32 puedan enviar las temperaturas que registran. Para el cliente, en cambio, se utiliza otra URI distinta en la que se implementan las operaciones CRUD, y cada una de estas solicitudes es respondida con un ACK.
 
+## 2. Servidor CoAP
 
-### 2. Servidor CoAP
+Por último, se presenta un diagrama que muestra las interacciones y su orden entre componentes abstractos del sistema. Este diagrama no implica que cada componente esté modularizado ni que los nombres de las funciones correspondan exactamente al código; su propósito es explicar cómo funcionan e interactúan las distintas abstracciones y qué roles cumplen para lograr una comunicación exitosa.
 
-* Modelo de concurrencia (hilos por request)
-* Estructuras de datos y almacenamiento
-* Logger y gestión de errores
+<img width="701" height="621" alt="diagramaComponentesCoAPProyecto1" src="https://github.com/user-attachments/assets/6defe9dd-ab07-414b-b59a-7f7cb23d2831" />  
 
-### 3.3 Cliente ESP32
+La idea de este diagrama es similar a la de la arquitectura general, pero representada a nivel de “clases” en el código y con sus métodos más importantes, con el fin de observar cómo se comporta el sistema y qué funciones cumple. Por ejemplo, `CoAP API` corresponde al módulo que expone las funcionalidades de nuestro protocolo al servidor, facilitando su uso. La lógica del servidor hace referencia al subconjunto de funcionalidades del protocolo CoAP que satisfacen las necesidades de nuestra arquitectura general.
 
-* Captura de datos de sensores (temperatura, humedad)
-* Envío periódico de datos (POST)
-* Manejo de respuestas ACK
+También se observa el *Logger* con todo su conjunto de funcionalidades, el *Parser* y el *Router*. El primero se encarga de recibir los bits del *buffer* obtenido mediante la API de Berkeley, convertirlos en información manipulable dentro de un `struct` de C y, además, realizar la serialización. El segundo se encarga de identificar el `URI Path` del mensaje parseado y enviarlo a su respectivo *handler* registrado. El *Logger* puede ser invocado desde cualquiera de los módulos para registrar eventos relevantes en el funcionamiento del protocolo.
 
 ### 3.4 Cliente de Consulta (Consola/Escritorio)
+
+TODO: Documentar
 
 * Funcionalidades: GET, PUT, DELETE
 * Ejemplos de uso
