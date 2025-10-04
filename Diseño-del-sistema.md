@@ -3,19 +3,21 @@
 ### 1 Arquitectura General
 
 ## Flujo de comunicación
+
+Nuestra implementación se enfoca en la utilidad del protocolo desde la perspectiva del servidor. En primer lugar, se debe registrar una función encargada de manejar el contenido y exponer el recurso ofrecido por el servidor a través de un URI y un método específicos. No tendría sentido iniciar el servidor sin haber definido un recurso, aunque técnicamente es posible hacerlo. Una vez realizado este registro, se inicia el servidor CoAP mediante el comando coap_server_start, quedando listo para escuchar solicitudes. Para el monitoreo, el protocolo incluye una entidad llamada Logger, responsable de registrar en un archivo .log todos los eventos relevantes, como mensajes recibidos, errores detectados y respuestas enviadas.
+
 ![Diagrma de flujo de los mensajes](https://github.com/user-attachments/assets/298f8f17-6efb-4fb8-996d-2973ca8c0963)
 
-Nuestra implementacion se enfoca en la utilidad del protocolo para el servidor, primero se deberia registrar una funcion que se encargue de manejar el contenido y exponer el recurso ofrecido por el servidor a determinado URI con determinado metodo, no tiene sentido inciar el servidor sin tener el recurso todavia pero se puede. Una vez realizado esto se inicia el servidor CoAP, con el comando `coap_server_start` y ahora si se esta escuchando, para el monitoreo del servidor existe una entidad en nuestro protocolo conocida como el *Logger* que se encarga de escribir en un archivo `.log` todos los eventos importantes que suceden con el protocolo como mensajes recibidos errores y respuesta enviadas. Una vez llegue un mensaje UDP, se crea un hilo para no bloquear, el hilo principal que escucha por mensajes y se la pasa el payload del mesanje UDP al hilo para que continue con su procesamiento. En el diagrama no aparece pero el mensaje se presupone tiene una estrcutura de mensaje CoAP correcta y en caso de que no el Parser falla y se registra un error en el servidor pero se ignora el mensaje como indica el RFC. 
+Cuando llega un mensaje UDP, el servidor crea un hilo independiente con el fin de no bloquear el hilo principal encargado de la escucha. A este nuevo hilo se le pasa el payload del mensaje para que continúe con su procesamiento. Aunque no aparece en el diagrama, se asume que el mensaje recibido sigue correctamente la estructura definida por el protocolo CoAP. En caso contrario, el Parser detecta el error, lo registra en el servidor y descarta el mensaje, tal como lo indica el RFC.
 
+Si el mensaje se parsea correctamente, se revisan sus opciones. Actualmente, solo se soportan COAP_OPTION_URI_PATH (11) y COAP_OPTION_CONTENT_FORMAT (12), lo que permite encaminar la solicitud hacia su handler correspondiente. El handler es la función que interactúa con la capa de persistencia. Una vez finalizada esta interacción, el hilo procede a responder al cliente, siempre que la solicitud original sea de tipo CON.
 
-
-
-* Diagrama de interaccion entre entidades importantes del protocolo (ESP32 → Servidor CoAP en EC2 → Cliente de consulta)
+### Diagrama de interaccion entre entidades importantes del protocolo 
 <img width="701" height="621" alt="diagramaComponentesCoAp" src="https://github.com/user-attachments/assets/fffa8f55-ea06-4d42-86e0-15ac1ef0b223" />
 
 
 
-### 3.2 Servidor CoAP
+### 2. Servidor CoAP
 
 * Modelo de concurrencia (hilos por request)
 * Estructuras de datos y almacenamiento
