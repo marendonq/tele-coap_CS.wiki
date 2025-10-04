@@ -1,8 +1,8 @@
-## Diseño del Sistema
+# Diseño del Sistema
 
-### 1 Arquitectura General
+## 1. Arquitectura General
 
-## Flujo de comunicación
+### Flujo de comunicación
 
 Nuestra implementación se enfoca en la utilidad del protocolo desde la perspectiva del servidor. En primer lugar, se debe registrar una función encargada de manejar el contenido y exponer el recurso ofrecido por el servidor a través de un URI y un método específicos. No tendría sentido iniciar el servidor sin haber definido un recurso, aunque técnicamente es posible hacerlo. Una vez realizado este registro, se inicia el servidor CoAP mediante el comando coap_server_start, quedando listo para escuchar solicitudes. Para el monitoreo, el protocolo incluye una entidad llamada Logger, responsable de registrar en un archivo .log todos los eventos relevantes, como mensajes recibidos, errores detectados y respuestas enviadas.
 
