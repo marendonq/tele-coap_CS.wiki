@@ -1,4 +1,4 @@
-# 📑 Índice del Proyecto – Implementación de Protocolo CoAP
+# Índice del Proyecto – Implementación de Protocolo CoAP
 
 ## 1. Introducción
 
