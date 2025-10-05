@@ -30,16 +30,43 @@ La idea de este diagrama es similar a la de la arquitectura general, pero repres
 
 También se observa el *Logger* con todo su conjunto de funcionalidades, el *Parser* y el *Router*. El primero se encarga de recibir los bits del *buffer* obtenido mediante la API de Berkeley, convertirlos en información manipulable dentro de un `struct` de C y, además, realizar la serialización. El segundo se encarga de identificar el `URI Path` del mensaje parseado y enviarlo a su respectivo *handler* registrado. El *Logger* puede ser invocado desde cualquiera de los módulos para registrar eventos relevantes en el funcionamiento del protocolo.
 
-### 3.4 Cliente de Consulta (Consola/Escritorio)
+## 3. Cliente de Consulta (Consola/Escritorio)
 
-TODO: Documentar
+# TODO: Documentar
 
 * Funcionalidades: GET, PUT, DELETE
 * Ejemplos de uso
 
-### 3.5 Especificación del Protocolo Implementado
+## 4. Especificación del Protocolo Implementado
 
-* Formato de mensajes
-* Manejo de tokens e IDs
-* Opciones soportadas (Uri-Path, Content-Format)
-* Reglas de respuesta por método
+### Formato de mensajes
+Para el formato de los mensajes se usa un `struct` donde cada atributo es un `uint8_t` que es un entero de 8 bits donde se guardan los valores del mensaje CoAP, estos son:  
+<table>
+<tr>
+<td>
+
+- ver
+- type
+- tkl
+- code
+- mid
+
+</td>
+<td>
+
+- token
+- options
+- options_len
+- payload
+- payload_len
+
+</td>
+</tr>
+</table>
+
+Para el URI, tenemos un arreglo de 128 carateres, pero no soportamos opciones de valor o delta extenidos, esto no es necesario debido a que las únicas opciones que damos por reconocidas son el URI y el formato del contenido. Ademas para la simplicidad del protocolo manejas un valor no reservado `COAP_RESPONSE_NO_REPLY` para etiquetar los NON dentro del programa e ignorarlos pero si pasarlos al handler.
+
+
+### Manejo de tokens e IDs
+
+Para cada respuesta el token y el ID son copiados inmediatamente ya que solo mandamos respuesta con el contenido solicitado adentro. Y el recurso de acceso al disco no demora en consumirse.
