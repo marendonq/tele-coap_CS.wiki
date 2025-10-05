@@ -223,9 +223,9 @@ Supongamos `resource_path = /sensors/temp`.
 
 - DELETE (eliminar medición): `HandlerFunctionTempDelete` → `2.02 Deleted`.
 
-### Gestión de usuarios y juego (User and Game Management)
+### Gestión de Recursos
 
-No aplica. La lógica de negocio por defecto gestiona recursos tipo sensor:
+Se gestionan recursos tipo sensor:
 
 - `HandlerFunctionTempPost/Put`: guarda/actualiza payload asociado a `uri_path`.
 - `HandlerFunctionTempGet`: recupera payload si existe.
