@@ -1,4 +1,4 @@
-### 1 Estructura del Código
+# 1 Estructura del Código
 
 El servidor CoAP implementado en este proyecto se organiza en distintos módulos, cada uno con una responsabilidad específica dentro del ciclo de vida de un mensaje. Esta modularización permite separar la lógica de red, el parseo de mensajes, el enrutamiento hacia funciones de aplicación y el registro de eventos, facilitando tanto la comprensión como la extensión futura del sistema.
 
@@ -20,7 +20,7 @@ El manejo de errores también se contempla en distintos niveles. Si el recurso s
 
 ---
 
-## 2. Resultados y Pruebas
+# 2. Resultados y Pruebas
 
 Durante la etapa de validación, se realizaron diversas pruebas de comunicación entre clientes y el servidor CoAP. Los logs del sistema muestran claramente el ciclo de vida de cada petición: desde la recepción de bytes en el socket, pasando por el parseo exitoso, la invocación del handler correspondiente y la respuesta generada. Cada evento se registra con detalle, incluyendo la dirección IP y el puerto del cliente, el tamaño del mensaje y el thread que estuvo a cargo de procesarlo.
 
