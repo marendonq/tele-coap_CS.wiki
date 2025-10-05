@@ -1,4 +1,5 @@
-## Introducción
+
+### Introducción
 
 Este documento ofrece una visión integral del componente Servidor desarrollado en C que implementa un servicio CoAP (Constrained Application Protocol) sobre UDP, pensado para escenarios IoT y sistemas con recursos limitados. El servidor administra la recepción de datagramas, interpreta mensajes mediante CoAP, enruta solicitudes hacia handlers de negocio y emite respuestas conformes al protocolo.
 
@@ -11,7 +12,7 @@ En términos de arquitectura, se adopta un modelo "thread-per-request" (un hilo 
 
 Este documento sirve como referencia técnica de la arquitectura del servidor, sus funcionalidades, dependencias y papel dentro del ecosistema de la solución. Aunque asume familiaridad básica con C, se ha redactado para que sea accesible a desarrolladores que deseen entender, mantener o extender el sistema. Además, se señalan limitaciones actuales y líneas claras de evolución hacia escenarios de producción (pool de threads, DTLS/seguridad, parser extendido, métricas/observabilidad, y mejoras de persistencia).
 
-## Alcance (Scope)
+### Alcance (Scope)
 
 El servidor está diseñado para:
 
@@ -31,7 +32,7 @@ El servidor no:
 - Ofrece interfaz gráfica.
 - Gestiona usuarios, sesiones o lógica de juego (la lógica incluida es de ejemplo, centrada en recursos tipo sensor).
 
-## Requisitos del sistema (System requirements)
+### Requisitos del sistema (System requirements)
 
 Para compilar y ejecutar el servidor se requiere:
 
@@ -46,16 +47,16 @@ Recomendado para desarrollo:
 - `build-essential` en Debian/Ubuntu: `sudo apt install build-essential`.
 - Herramientas de diagnóstico de red: `iproute2` (`ss`), `netcat`, `tcpdump`/`wireshark`.
 
-## Sistemas Operativos Compatibles (Compatible Operating Systems)
+### Sistemas Operativos Compatibles (Compatible Operating Systems)
 
 - GNU/Linux (probado).
 - Otros Unix-like con soporte para `pthread` y BSD sockets pueden funcionar con cambios mínimos.
 
-## Lenguaje de programación (Programming Language Used)
+### Lenguaje de programación (Programming Language Used)
 
 - C (C99/C11 compatible).
 
-## Dependencias (Dependencies)
+### Dependencias (Dependencies)
 
 - Librerías estándar: `pthread`, `sys/socket.h`, `netinet/in.h`, `arpa/inet.h`, `stdio.h`, `stdlib.h`, `string.h`, `unistd.h`.
 - No se usan frameworks externos; el protocolo CoAP está implementado en el repositorio.
@@ -65,7 +66,7 @@ Archivos principales:
 - Servidor (aplicación): `servidor1/main.c`, `servidor1/config.c|.h`, `servidor1/routes.c|.h`, `servidor1/handlers.c|.h`, `servidor1/persistence.c|.h`.
 - Protocolo: `protocolo/coap_api.c|.h`, `protocolo/server_thread_per_request.c`, `protocolo/coap_parser.c|.h`, `protocolo/coap_router.c|.h`, `protocolo/data_store.c|.h`, `protocolo/logger.c|.h`, `protocolo/message.c|.h`.
 
-## Herramientas de build (Build Tools)
+### Herramientas de build (Build Tools)
 
 - `make` con `makefile` en `esp y server/`.
 - Compilador: `gcc` con flag `-pthread`.
@@ -75,9 +76,9 @@ Objetivos relevantes del makefile:
 - `servidor1_app`: aplicación del servidor.
 - `coap_cli` y `multi_client`: clientes de prueba.
 
-## Compilación (Compilation)
+### Compilación (Compilation)
 
-### Compilación con make
+#### Compilación con make
 
 Desde el directorio `esp y server/`:
 
@@ -103,7 +104,7 @@ Notas del `makefile`:
 - Incluye fuentes de `servidor1/` y de `protocolo/` para enlazar una única app.
 - Añade `-Iprotocolo` para incluir headers del protocolo.
 
-### Compilación manual sin make
+#### Compilación manual sin make
 
 Si no deseas usar `make`, puedes compilar manualmente. Posiciónate en `esp y server/` y ejecuta:
 
@@ -127,7 +128,7 @@ Consejos:
 - Si faltan headers, instala `build-essential` (Debian/Ubuntu) o el equivalente en tu distribución.
 - Añade rutas de include/librerías según tu entorno si cambias la estructura.
 
-## Ejecución del servidor (Running the Server)
+### Ejecución del servidor (Running the Server)
 
 Valores por defecto (puerto 5683, logs en `server.log`, store en `data_store.log`, recurso `/sensors/temp`):
 
@@ -143,7 +144,7 @@ Con puerto y archivo de log personalizados:
 
 Al iniciar, el servidor escucha UDP y procesa mensajes CoAP en `start_server` (thread-per-request).
 
-### Configuración (Configuration)
+#### Configuración (Configuration)
 
 Parámetros configurables desde `servidor1/config.c`:
 
@@ -165,7 +166,7 @@ Ejemplos:
 ./servidor1_app 5684 my.log    # 5684, my.log
 ```
 
-## Responsabilidades (Responsibilities)
+### Responsabilidades (Responsibilities)
 
 - Inicializar configuración y persistencia: `servidor1/main.c`, `servidor1/config.c`, `servidor1/persistence.c`.
 - Registrar rutas y handlers de negocio: `servidor1/routes.c`, `servidor1/handlers.c`.
@@ -174,7 +175,7 @@ Ejemplos:
 - Registrar y despachar handlers: API de registro en `protocolo/coap_api.c`.
 - Persistencia: `protocolo/data_store.c` (memoria + archivo de texto).
 
-## Manejo de conexiones (Connection Handling)
+### Manejo de conexiones (Connection Handling)
 
 - Socket UDP (`socket(AF_INET, SOCK_DGRAM, 0)`), `bind` al puerto configurado.
 - Bucle principal con `recvfrom` para recibir datagramas.
@@ -183,7 +184,7 @@ Ejemplos:
 
 Archivo clave: `protocolo/server_thread_per_request.c`.
 
-## Despacho de requests (Request Dispatching)
+### Despacho de requests (Request Dispatching)
 
 Flujo general:
 
@@ -195,7 +196,7 @@ Flujo general:
 
 Registro de rutas y handlers desde la app: `servidor1/routes.c` usando `coap_register_handler`.
 
-### Flujo detallado de un mensaje (End-to-end)
+#### Flujo detallado de un mensaje (End-to-end)
 
 1. `recvfrom` captura datagrama UDP.
 2. Se crea `ThreadData` con `MessageData` y `Logger` y se lanza `pthread_create`.
@@ -206,7 +207,7 @@ Registro de rutas y handlers desde la app: `servidor1/routes.c` usando `coap_reg
 5. `create_coap_response` construye la respuesta CoAP (ACK piggyback) y `serialize_coap_message` la empaqueta.
 6. `sendto` envía la respuesta al cliente; se liberan recursos (`free_coap_message`).
 
-### Ejemplos de interacción
+#### Ejemplos de interacción
 
 Supongamos `resource_path = /sensors/temp`.
 
@@ -222,7 +223,7 @@ Supongamos `resource_path = /sensors/temp`.
 
 - DELETE (eliminar medición): `HandlerFunctionTempDelete` → `2.02 Deleted`.
 
-## Gestión de usuarios y juego (User and Game Management)
+### Gestión de usuarios y juego (User and Game Management)
 
 No aplica. La lógica de negocio por defecto gestiona recursos tipo sensor:
 
@@ -230,19 +231,19 @@ No aplica. La lógica de negocio por defecto gestiona recursos tipo sensor:
 - `HandlerFunctionTempGet`: recupera payload si existe.
 - `HandlerFunctionTempDelete`: elimina el recurso.
 
-## Logging
+### Logging
 
 - `protocolo/logger.c` gestiona el archivo de log.
 - Se registran eventos: inicio de servidor, recepción y parseo de mensajes, envío de respuestas y errores de red.
 
-## Principios de diseño (Design Principles)
+### Principios de diseño (Design Principles)
 
 - Separación de capas: protocolo CoAP en `protocolo/` y lógica de aplicación en `servidor1/`.
 - Responsabilidad única por módulo: networking, parser, router, logging, data store y handlers están desacoplados.
 - API explícita para registrar rutas/handlers: `coap_register_handler(uri, method, fn)`.
 - Arquitectura thread-per-request para simplicidad y aislamiento de fallos por mensaje.
 
-## Manejo de errores (Error Handling)
+### Manejo de errores (Error Handling)
 
 - Validación en parsing/serialización (tamaños mínimos, TKL ≤ 8).
 - Sin handler para ruta/método → 4.04 (PAGE_NOT_FOUND).
@@ -250,7 +251,7 @@ No aplica. La lógica de negocio por defecto gestiona recursos tipo sensor:
 - Logs en errores de `socket`, `bind`, `recvfrom`, `sendto` y parseo.
 - Liberación de recursos en `free_coap_message` y al finalizar cada thread.
 
-## Referencia de API pública (API Reference)
+### Referencia de API pública (API Reference)
 
 Funciones expuestas relevantes (ver headers en `protocolo/` y `servidor1/`):
 
@@ -274,7 +275,7 @@ Funciones expuestas relevantes (ver headers en `protocolo/` y `servidor1/`):
 
 Tipos y constantes (ver `coap_parser.h`): `coap_message_t`, `COAP_METHOD_*`, `COAP_RESPONSE_*`, `COAP_TYPE_*`.
 
-## Rendimiento y escalabilidad (Performance & Scalability)
+### Rendimiento y escalabilidad (Performance & Scalability)
 
 - Modelo actual: thread-per-request. Ventaja: simplicidad y aislamiento. Riesgo: demasiados threads bajo alta carga.
 - Recomendaciones:
@@ -282,7 +283,7 @@ Tipos y constantes (ver `coap_parser.h`): `coap_message_t`, `COAP_METHOD_*`, `CO
   - Reusar buffers y evitar copias innecesarias en payloads grandes.
   - Considerar modelo basado en eventos (`epoll`) si la carga es muy alta.
 
-## Seguridad (Security)
+### Seguridad (Security)
 
 - Actualmente sin DTLS (CoAPs) ni autenticación/autorización.
 - Recomendaciones:
@@ -290,7 +291,7 @@ Tipos y constantes (ver `coap_parser.h`): `coap_message_t`, `COAP_METHOD_*`, `CO
   - Validar `Content-Format` y tamaño máximo de payload.
   - Sanitizar `uri_path` y rechazar rutas fuera de un prefijo permitido.
 
-## Limitaciones
+### Limitaciones
 
 - Tabla de rutas fija (`MAX_ROUTES = 16`) y sin mutex (riesgo si el registro fuera concurrente).
 - `data_store` simple: memoria + archivo de texto; delete reescribe todo, sin transacciones.
@@ -299,7 +300,7 @@ Tipos y constantes (ver `coap_parser.h`): `coap_message_t`, `COAP_METHOD_*`, `CO
 - Mínimo soporte de semántica CoAP avanzada (retransmisiones, respuestas separadas, Observe, etc.).
 - Sin DTLS (CoAPs), autenticación ni autorización.
 
-## Mejoras futuras (Future Improvements)
+### Mejoras futuras (Future Improvements)
 
 - Proteger tabla de rutas con mutex y soportar rutas dinámicas/wildcards.
 - Pool de threads o modelo basado en eventos (epoll) con límites de concurrencia.
@@ -311,7 +312,7 @@ Tipos y constantes (ver `coap_parser.h`): `coap_message_t`, `COAP_METHOD_*`, `CO
 - Seguridad: DTLS, autenticación (tokens), autorización por recurso.
 - Suite de tests unitarios e integración.
 
-## Troubleshooting y verificación (Troubleshooting)
+### Troubleshooting y verificación (Troubleshooting)
 
 - El servidor no arranca: verificar que el puerto no esté en uso (`ss -ulpn | grep 5683`).
 - No llegan respuestas:
@@ -320,7 +321,7 @@ Tipos y constantes (ver `coap_parser.h`): `coap_message_t`, `COAP_METHOD_*`, `CO
   - Chequear `server.log` para errores de `recvfrom`/`sendto` o parseo.
 - Persistencia no refleja cambios: confirmar permisos de escritura en `data_store.log`.
 
-## Verificación rápida (Quick check)
+### Verificación rápida (Quick check)
 
 ```bash
 make && ./servidor1_app &            # iniciar servidor
@@ -329,18 +330,20 @@ echo "OK" && tail -n +1 -f server.log # monitorear logs
 
 Con un cliente CoAP (externo) enviar POST/GET a `coap://<host>:5683/sensors/temp`.
 
-## Métricas sugeridas (Observability)
+### Métricas sugeridas (Observability)
 
 - Contadores: requests totales, por método, 4xx/5xx, bytes in/out.
 - Temporizadores: latencia por handler.
 - Gauge: threads activos, cola de trabajo (si hay pool).
 
-## Testing sugerido
+### Testing sugerido
 
 - Unit tests: parser/serializer, router, handlers.
 - Integración: flujo end-to-end con sockets UDP y payloads variados.
 - Carga: pruebas de concurrencia para evaluar saturación de threads.
 
-## Conclusión
+### Conclusión
 
 El servidor ofrece una arquitectura modular y clara: la capa de protocolo CoAP es reusable y la capa de aplicación define rutas/handlers con persistencia simple. Es adecuado para aprendizaje y prototipos. Con mejoras en concurrencia, parser, persistencia y seguridad, puede evolucionar hacia escenarios más exigentes.
+
+
