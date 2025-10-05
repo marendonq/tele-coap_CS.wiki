@@ -11,47 +11,6 @@ El protocolo CoAP es un protocolo que para ser ligero deja muchas decisiones de 
 
 ## 3.Compilación y Ejecución
 
-* Uso de `make` con Makefile
-
-Haciendo `make` en la raiz del proyecto se crean 3 ejecutables, `coap_server`, `coap_cli` y `multi_client`
-
-* Ejecucion usando `gcc` para cada componente
-
-Servidor:
-```bash
-cd "/server"
-gcc -o coap_server main.c coap_api.c server_thread_per_request.c coap_parser.c coap_router.c data_store.c message.c logger.c -lpthread
-```
-
-Simulador ESP (solo POST):
-```bash
-cd "../esp"
-gcc -o multi_client multi_client_threaded.c ../server/message.c -lpthread
-```
-
-Cliente CLI:
-```bash
-cd "../client"
-gcc -o coap_cli coap_cli.c ../server/message.c
-```
-
-#### Ejecución del servidor:
-
-  ```bash
-  ./server <PORT> <LogFile>
-  ```
-Donde PORT es el puerto donde el servidor escucha, este debe ser fijado en `5683` y log file tiene que ser el nombre de un archivo .log donde se guardara el registro de interacciones del servidor.
-
-#### Ejecución de clientes (ESP32 y consola)
-
-Para la aplicacion del cliente que consulta los datos se ejecuta de la siguiente manera 
-
-
-
-
----
-## En desarrollo!@#$%^&*()_+
----
 
 
 
@@ -80,10 +39,6 @@ Se configura para que pueda recibir trafico desde cualquier IP en el puerto de U
 
 Para poder tener el servidor en la misma direccion IP generamos una direccion IP elastica y la asociamos a la instancia
 <img width="1664" height="160" alt="image" src="https://github.com/user-attachments/assets/4c4c2769-3e28-4518-aeb0-f4c890b8bab3" />
-
-
-
-* Apertura de puertos (UDP 5683)
 
 ## 5. Guía de Uso
 
