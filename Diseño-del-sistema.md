@@ -24,7 +24,8 @@ La idea es que en el servidor se registre una URI que responda bajo el método P
 
 Por último, se presenta un diagrama que muestra las interacciones y su orden entre componentes abstractos del sistema. Este diagrama no implica que cada componente esté modularizado ni que los nombres de las funciones correspondan exactamente al código; su propósito es explicar cómo funcionan e interactúan las distintas abstracciones y qué roles cumplen para lograr una comunicación exitosa.
 
-<img width="701" height="621" alt="diagramaComponentesCoAPProyecto1" src="https://github.com/user-attachments/assets/6defe9dd-ab07-414b-b59a-7f7cb23d2831" />  
+<img width="1050" height="462" alt="diagramaClasesProyecto1" src="https://github.com/user-attachments/assets/b857d153-84a0-42ed-8f81-661002d4e7fb" />
+
 
 La idea de este diagrama es similar a la de la arquitectura general, pero representada a nivel de “clases” en el código y con sus métodos más importantes, con el fin de observar cómo se comporta el sistema y qué funciones cumple. Por ejemplo, `CoAP API` corresponde al módulo que expone las funcionalidades de nuestro protocolo al servidor, facilitando su uso. La lógica del servidor hace referencia al subconjunto de funcionalidades del protocolo CoAP que satisfacen las necesidades de nuestra arquitectura general.
 
@@ -32,10 +33,17 @@ También se observa el *Logger* con todo su conjunto de funcionalidades, el *Par
 
 ## 3. Cliente de Consulta (Consola/Escritorio)
 
-# TODO: Documentar
+El cliente desarrollado corresponde a una aplicación de terminal que permite interactuar con un servidor CoAP de manera sencilla mediante comandos escritos en consola. La idea de este componente es brindar una herramienta interactiva para enviar solicitudes al servidor y observar sus respuestas en tiempo real, sin necesidad de programar cada interacción manualmente.
 
-* Funcionalidades: GET, PUT, DELETE
-* Ejemplos de uso
+Cuando el cliente inicia, se presenta un pequeño menú con los comandos disponibles. Estos incluyen las operaciones principales del protocolo: `GET`, `POST`, `PUT` y `DELETE`, además de la opción `quit/exit` para salir del programa. Cada comando sigue un formato similar, donde el usuario especifica la dirección del host, el puerto, el recurso al que quiere acceder, el tipo de mensaje (confirmable o no confirmable) y, en el caso de `POST` y `PUT`, un payload en formato JSON. De esta manera, es posible realizar consultas, insertar información, actualizar recursos o eliminarlos del servidor con una sola línea en la consola.
+
+Internamente, cada vez que se ejecuta un comando, el cliente construye un mensaje CoAP con los parámetros proporcionados. Para esto, genera un identificador de mensaje (Message ID) y un token aleatorio, ambos necesarios para dar seguimiento a la transacción. Luego se serializa el mensaje y se envía mediante un socket UDP al servidor indicado. En caso de que se trate de un mensaje confirmable (CON), el cliente espera la respuesta dentro de un tiempo límite; si llega, se valida que corresponda al mensaje enviado, se procesa y se muestra en pantalla el código de respuesta junto con el payload recibido. Si la respuesta no llega en el tiempo esperado, se notifica al usuario del timeout, manteniendo la coherencia con el comportamiento definido en el protocolo.
+
+El payload transmitido o recibido se trata como texto plano, aunque en este proyecto se trabaja principalmente con JSON para facilitar la interpretación de la información en los ejemplos. Cuando se utiliza un `POST` o `PUT`, el cliente agrega automáticamente la opción `Content-Format=application/json` para indicar al servidor que el contenido transmitido es de este tipo. De forma similar, el path ingresado por el usuario se fragmenta y se traduce en múltiples opciones `Uri-Path`, siguiendo las reglas de construcción de un mensaje CoAP.
+
+En cuanto a la experiencia de uso, el cliente muestra claramente qué se envió y qué se recibió. Por ejemplo, al ejecutar un `GET` sobre el recurso `/sensors/temp`, la consola imprime tanto el mensaje transmitido (con su identificador y tamaño en bytes) como la respuesta del servidor, incluyendo el código de estado y el payload, en caso de existir. Esto facilita la depuración y comprensión del flujo de comunicación entre cliente y servidor.
+
+En conclusión, este cliente de consulta funciona como una interfaz directa con el protocolo CoAP, implementando los aspectos más relevantes de la especificación: construcción de mensajes, asignación de identificadores, registro de transacciones y manejo de confirmaciones. Al mismo tiempo, mantiene una interacción simple y flexible desde la terminal, que permite probar recursos, validar funcionalidades del servidor y observar en detalle las respuestas del sistema.
 
 ## 4. Especificación del Protocolo Implementado
 
