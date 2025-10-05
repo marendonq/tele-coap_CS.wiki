@@ -2,18 +2,9 @@
 
 ## 1. Introducción
 
-* Objetivo del proyecto
-* Contexto: Smart Manufacturing e IoT
-* Motivación del uso de CoAP
-
 El objetivo de este apartado es explicar como se realizo el proyecto, para abordar el desarrollo de este proyecto realizamos un [backlog](https://marendonq.atlassian.net/jira/software/projects/SCRUM/boards/1atlOrigin=eyJpIjoiZGQ5MDI1YThlOWQ3NDYxMmFjMmIwZWM1YjY3NWUwNGUiLCJwIjoiaiJ9) y usamos agilismo para llevar acabo este proyecto. Las tecnologías del proyecto y grandes aspectos técnicos fueron escogidos en concordancia con las habilidades técnicas del equipo y dimos espacios para adaptarse con las mismas; la interfaz UDP, el manejo de hilos y la capa lógica de la interfaz por ejemplo son aspectos elegidos por el equipo basados en el tiempo y alcance del proyecto.
 
 ## 2. Antecedentes
-
-* Descripción del protocolo CoAP (RFC 7252)
-* Tipos de mensajes: CON, NON, ACK, RST
-* Métodos soportados: GET, POST, PUT, DELETE
-* API de sockets de Berkeley
 
 El protocolo CoAP es un protocolo que para ser ligero deja muchas decisiones de implementacion en manos del desarrollador, nuestro desarrollo denota la sencillez del protocolo y como este con un simple codigo ya puede comenzar a funcionar en ciertos casos, es importante para que la robustez y compatibilidad del protocolo cumplir con los "must" o obligaciones del protocolo pero, debido a la complejidad de la implementación de estas obligaciones y el tiempo del proyecto, la implmentación de nuestro protocolo tiene un enfoque a cumplir las necesidades de la arquitectura general del proyecto y escalar en las partes donde debe, por ejemplo (El manejo de hilos para cada mensaje en contraste con la falta de dinamismo para los tamaños de los buffer y las opciones).
 
