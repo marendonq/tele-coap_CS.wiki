@@ -12,7 +12,13 @@ Otro componente fundamental es el *logger*, definido en `logger.c`, que mantiene
 
 Finalmente, la construcción de respuestas sigue un proceso similar al de la recepción. Una vez que el router decide qué código debe devolverse (por ejemplo, un `2.05 Content` o un `4.04 Not Found`), el módulo de mensajes (`message.c`) ensambla una nueva estructura CoAP. Posteriormente, esta se serializa de vuelta a un arreglo de bytes y se envía al cliente por el socket. En caso de tratarse de mensajes NON (no confirmables), la lógica evita enviar respuesta, respetando la semántica del protocolo.
 
-A nivel de flujo, el camino que sigue cada mensaje puede representarse de la siguiente manera: **socket UDP → parser → router → handler → creación de respuesta → serialización → envío al cliente**. En caso de error en cualquiera de las etapas, se genera un log correspondiente y, si es posible, se devuelve un código acorde a la situación.
+A nivel de flujo, el camino que sigue cada mensaje puede representarse de la siguiente manera: 
+
+<img width="1050" height="462" alt="diagramaClasesProyecto1" src="https://github.com/user-attachments/assets/db430c75-b29f-4885-9b92-ad203618d09b" />
+
+
+
+En caso de error en cualquiera de las etapas, se genera un log correspondiente y, si es posible, se devuelve un código acorde a la situación.
 
 En cuanto a los mensajes, durante las pruebas fue posible visualizar tanto su forma en bruto (hexadecimal) como su interpretación estructurada. Por ejemplo, un request típico puede llegar como una secuencia de bytes `44 01 ab cd b2 ...` que, una vez parseada, se interpreta como un `CON GET` con cierto identificador y token. El sistema imprime ambos niveles de detalle, lo que permite validar que la implementación es consistente con la especificación.
 
