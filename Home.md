@@ -93,33 +93,19 @@ Para poder tener el servidor en la misma direccion IP generamos una direccion IP
 
 
 
-## 8. Conclusiones
+## 6. Conclusiones
 
-* Aprendizajes
-* Retos encontrados
-* Posibles mejoras
+El desarrollo de este proyecto permitió afianzar conocimientos tanto en el protocolo CoAP como en la programación de sistemas distribuidos en C sobre Linux. Uno de los principales aprendizajes fue comprender en detalle cómo se estructura un mensaje CoAP a nivel de bits y qué papel cumplen cada uno de sus campos (tipo, código, identificador, token y opciones). Asimismo, la construcción del cliente y del servidor permitió interiorizar el ciclo completo de comunicación: desde la creación del socket y el envío de un datagrama UDP, hasta el parseo del mensaje y la generación de una respuesta adecuada. Otro aprendizaje significativo fue la importancia de contar con módulos bien definidos (parser, router, logger, API), ya que esta organización facilita la depuración, el entendimiento del sistema y la posibilidad de reutilizar código en distintos escenarios.
 
-## 9. Referencias
+Durante la implementación se presentaron varios retos. El primero fue lograr que la serialización y deserialización de los mensajes se ajustara estrictamente a la especificación del protocolo, pues pequeños errores en la manipulación de bytes podían hacer que los mensajes fueran inválidos. También fue un desafío manejar correctamente la concurrencia mediante la estrategia de thread-per-request, dado que implicaba garantizar que cada hilo trabajara con estructuras aisladas para evitar condiciones de carrera. Otro reto estuvo en la gestión de errores y excepciones, especialmente al decidir cómo debía responder el servidor ante mensajes malformados, timeouts o recursos inexistentes. Finalmente, la integración del cliente interactivo trajo sus propias dificultades, en particular en la interpretación de parámetros y el manejo del payload en formato JSON.
 
-* RFC 7252 (CoAP)
-* Beej’s Guide (C y Network Programming)
-* Otros recursos
+En cuanto a posibles mejoras, una de las principales líneas de trabajo futuro sería la incorporación de soporte para seguridad, siguiendo el estándar CoAPs (basado en DTLS), de manera que la comunicación no solo sea confiable sino también protegida contra accesos no autorizados. Otra mejora potencial sería optimizar el manejo de concurrencia, reemplazando el modelo thread-per-request por un esquema basado en thread pool o incluso en I/O asíncrona, lo que permitiría escalar mejor ante una alta carga de clientes. También sería valioso enriquecer el cliente de consola con funcionalidades de historial de comandos, auto-completado de rutas y un modo de scripting que facilite la ejecución automática de pruebas. Finalmente, a nivel de servidor, podría integrarse un sistema de almacenamiento persistente para que los datos gestionados por recursos POST o PUT no se pierdan entre ejecuciones.
 
----
+En conclusión, el proyecto no solo cumplió con los objetivos propuestos de implementar un cliente y servidor CoAP funcionales, sino que además dejó abierta la puerta a múltiples extensiones y mejoras que reflejan el potencial de este protocolo en entornos de IoT y comunicaciones ligeras.
 
-👉 Con este índice puedes dividir el repositorio en carpetas así:
+## 7. Referencias
 
-```
-/server
-   ├── coap_parser.c
-   ├── coap_router.c
-   ├── logger.c
-   ├── ...
-/client
-   ├── esp32/
-   └── console/
-/docs
-   ├── README.md
-   ├── diseño.md
-   └── protocolo.md
-```
+* [RFC 7252 (CoAP)](https://datatracker.ietf.org/doc/html/rfc7252)
+* [C Crash Course](https://www.youtube.com/watch?v=1uR4tL-OSNI&t=8090s)
+* [BSD Socket](https://www.keil.com/pack/doc/mw6/network/html/using_network_sockets_bsd.html)
+
