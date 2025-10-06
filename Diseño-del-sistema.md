@@ -24,7 +24,8 @@ La idea es que en el servidor se registre una URI que responda bajo el método P
 
 Por último, se presenta un diagrama que muestra las interacciones y su orden entre componentes abstractos del sistema. Este diagrama no implica que cada componente esté modularizado ni que los nombres de las funciones correspondan exactamente al código; su propósito es explicar cómo funcionan e interactúan las distintas abstracciones y qué roles cumplen para lograr una comunicación exitosa.
 
-<img width="1050" height="462" alt="diagramaClasesProyecto1" src="https://github.com/user-attachments/assets/b857d153-84a0-42ed-8f81-661002d4e7fb" />
+<img width="1050" height="462" alt="diagramaClasesProyecto1" src="https://github.com/user-attachments/assets/9c7f14e1-eb0d-44f7-9a58-983a4bc85aa1" />
+
 
 
 La idea de este diagrama es similar a la de la arquitectura general, pero representada a nivel de “clases” en el código y con sus métodos más importantes, con el fin de observar cómo se comporta el sistema y qué funciones cumple. Por ejemplo, `CoAP API` corresponde al módulo que expone las funcionalidades de nuestro protocolo al servidor, facilitando su uso. La lógica del servidor hace referencia al subconjunto de funcionalidades del protocolo CoAP que satisfacen las necesidades de nuestra arquitectura general.
