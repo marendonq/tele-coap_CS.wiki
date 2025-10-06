@@ -75,7 +75,14 @@ Para el formato de los mensajes se usa un `struct` donde cada atributo es un `ui
 
 Para el URI, tenemos un arreglo de 128 carateres, pero no soportamos opciones de valor o delta extenidos, esto no es necesario debido a que las únicas opciones que damos por reconocidas son el URI y el formato del contenido. Ademas para la simplicidad del protocolo manejas un valor no reservado `COAP_RESPONSE_NO_REPLY` para etiquetar los NON dentro del programa e ignorarlos pero si pasarlos al handler.
 
+### Manejo de Tokens e IDs
 
-### Manejo de tokens e IDs
+En esta implementación de CoAP, la identificación de cada transacción se basa en dos elementos principales: el **Message ID (MID)** y el **Token**. Ambos trabajan en conjunto para garantizar que cada solicitud enviada pueda ser reconocida y correlacionada correctamente con su respuesta.
 
-Para cada respuesta el token y el ID son copiados inmediatamente ya que solo mandamos respuesta con el contenido solicitado adentro. Y el recurso de acceso al disco no demora en consumirse.
+El **Message ID** se genera de forma incremental a través de la función `next_message_id()`. Este valor numérico permite identificar de manera única cada mensaje en tránsito, lo que resulta fundamental para manejar retransmisiones y evitar duplicados. Cada vez que el cliente envía una solicitud, se le asigna un nuevo MID que permanece activo hasta que se recibe la respuesta correspondiente.
+
+Por otro lado, el **Token** se utiliza para diferenciar solicitudes que puedan compartir un mismo MID. En esta implementación se genera de manera pseudoaleatoria con la función `generate_token()`, con una longitud fija de 2 bytes, aunque el estándar permite entre 1 y 8 bytes. Gracias a este identificador, el cliente puede enviar varias solicitudes en paralelo y, aun si comparten el mismo MID, seguir distinguiendo cada una por su token asociado.
+
+Cuando se emite una solicitud, el par **MID + Token** se almacena en una tabla de transacciones mediante `register_transaction()`. Una vez recibida la respuesta, dicha transacción se elimina con `clear_transaction()`. De esta forma, el manejo de memoria es muy eficiente: los datos solo se mantienen mientras dura la comunicación y se liberan de inmediato al completarse.
+
+En resumen, el Message ID aporta confiabilidad y control frente a duplicados o retransmisiones, mientras que el Token asegura la correlación entre múltiples solicitudes concurrentes. Ambos se generan y procesan de manera inmediata, lo que minimiza el consumo de recursos y evita cualquier retardo en el sistema.
